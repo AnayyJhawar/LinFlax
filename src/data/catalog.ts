@@ -29,28 +29,40 @@ export const EDITORIAL_MEDIA = {
 
 export const HOMEPAGE_COLLECTION_CARDS: HomepageCollectionCard[] = [
   {
-    id: 'classic-whites',
-    title: 'Classic Whites',
+    id: 'essential',
+    segment: 'Essential',
+    title: 'Essential',
+    subtitle: 'Classic White / Natural Beige',
+    swatches: [
+      { name: 'Classic White', hex: '#f4f0e6' },
+      { name: 'Natural Beige', hex: '#d7c8b0' },
+    ],
     imageUrl: EDITORIAL_MEDIA.shirtClassicWhite,
-    alt: 'Model wearing a Classic White pure flax linen shirt in soft daylight',
+    alt: 'Model wearing an Essential Classic White pure flax linen shirt',
   },
   {
-    id: 'natural-neutrals',
-    title: 'Natural Neutrals',
-    imageUrl: EDITORIAL_MEDIA.shirtNaturalBeige,
-    alt: 'Model wearing a Natural Neutral sandstone linen shirt against warm plaster',
-  },
-  {
-    id: 'earthy-tones',
-    title: 'Earthy Tones',
+    id: 'signature',
+    segment: 'Signature',
+    title: 'Signature',
+    subtitle: 'Olive Green / Khaki',
+    swatches: [
+      { name: 'Olive Green', hex: '#717257' },
+      { name: 'Khaki', hex: '#b6a382' },
+    ],
     imageUrl: EDITORIAL_MEDIA.shirtOliveGreen,
-    alt: 'Model wearing an Earthy Tone olive green pure linen shirt',
+    alt: 'Model wearing a Signature Olive Green pure flax linen shirt',
   },
   {
-    id: 'subtle-hues',
-    title: 'Subtle Hues',
+    id: 'prestige',
+    segment: 'Prestige',
+    title: 'Prestige',
+    subtitle: 'Slate Blue / Rust',
+    swatches: [
+      { name: 'Slate Blue', hex: '#5f7e94' },
+      { name: 'Rust', hex: '#944e37' },
+    ],
     imageUrl: EDITORIAL_MEDIA.shirtSlateBlue,
-    alt: 'Model wearing a Subtle Hue slate blue pure flax linen shirt',
+    alt: 'Model wearing a Prestige Slate Blue pure flax linen shirt',
   },
 ];
 
@@ -61,19 +73,19 @@ export const SHOP_SEGMENTS: {
 }[] = [
   {
     key: 'Essential',
-    subtitle: 'Classic White · Natural Beige',
+    subtitle: 'Classic White / Natural Beige',
     description:
       'Foundational pure flax shirts woven for effortless daily rotation and crisp, sunlit versatility.',
   },
   {
     key: 'Signature',
-    subtitle: 'Olive Green · Khaki',
+    subtitle: 'Olive Green / Khaki',
     description:
       'Grounded botanical tones in fine long-staple linen, tailored for calm presence from weekday to weekend.',
   },
   {
     key: 'Prestige',
-    subtitle: 'Slate Blue · Rust',
+    subtitle: 'Slate Blue / Rust',
     description:
       'Our finest high-LEA European flax weaves in deep mineral-washed tones with luminous natural drape.',
   },

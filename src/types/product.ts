@@ -27,7 +27,10 @@ export interface ShopProduct {
 
 export interface HomepageCollectionCard {
   id: string;
+  segment: ShopSegment;
   title: string;
+  subtitle: string;
+  swatches: { name: ShopColour; hex: string }[];
   imageUrl: string;
   alt: string;
 }

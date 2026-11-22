@@ -17,7 +17,7 @@ export function HomePage() {
       {/* 1. Hero Carousel (3 Slides: Model, Flax Crop, Lab Tested / LEA / GSM) */}
       <HeroCarousel />
 
-      {/* 2. The Linen Collection (4 non-clickable display cards) */}
+      {/* 2. The Linen Collection (3-column non-clickable display cards: Essential, Signature, Prestige) */}
       <section
         aria-labelledby="linen-collection-heading"
         className="linflax-section border-b border-[var(--line)] bg-[var(--ivory)]"
@@ -35,7 +35,7 @@ export function HomePage() {
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 min-[801px]:grid-cols-4 min-[1101px]:gap-x-7">
+          <div className="mt-12 grid grid-cols-1 gap-7 min-[640px]:grid-cols-2 min-[901px]:grid-cols-3 min-[1101px]:gap-9">
             {HOMEPAGE_COLLECTION_CARDS.map((card) => (
               <article
                 key={card.id}
@@ -49,10 +49,29 @@ export function HomePage() {
                     className="h-full w-full object-cover object-top"
                   />
                 </div>
-                <div className="flex items-center justify-between border-t border-[var(--line)] bg-[var(--paper)]/60 px-4 py-3.5">
-                  <h3 className="font-serif-editorial text-[20px] font-medium leading-tight text-[var(--ink)]">
-                    {card.title}
-                  </h3>
+                <div className="flex flex-1 flex-col justify-between border-t border-[var(--line)] bg-[var(--paper)]/60 px-5 py-5">
+                  <div>
+                    <h3 className="font-serif-editorial text-[26px] font-medium leading-tight text-[var(--ink)]">
+                      {card.title}
+                    </h3>
+                    <p className="mt-1 text-[13px] text-[var(--muted)]">{card.subtitle}</p>
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[var(--line)] pt-3.5">
+                    {card.swatches.map((swatch) => (
+                      <span
+                        key={swatch.name}
+                        className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.08em] text-[var(--ink)]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="inline-block h-3.5 w-3.5 rounded-full border border-[var(--olive)]/40"
+                          style={{ backgroundColor: swatch.hex }}
+                        />
+                        <span>{swatch.name}</span>
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </article>
             ))}

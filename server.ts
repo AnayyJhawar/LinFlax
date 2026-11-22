@@ -3,7 +3,7 @@ import type { Request, Response } from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createServer as createViteServer } from 'vite';
-import { SHOP_PRODUCTS } from './src/data/catalog.ts';
+import { SHOP_PRODUCTS, SHOP_SEGMENTS } from './src/data/catalog.ts';
 import type { ShopColour, ShopProduct, ShopSegment, ShopSize } from './src/types/product.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -69,14 +69,14 @@ async function startServer() {
 
   app.use(express.json({ limit: '100kb' }));
 
-  // --- REST API: Products (Essential, Signature, Prestige) ---
+  // --- REST API: Products (3 Segments: Essential, Signature, Prestige; 6 Colourways) ---
   app.get('/api/products', (req: Request, res: Response) => {
     const segment = typeof req.query.segment === 'string' ? req.query.segment : undefined;
     const colours = typeof req.query.colours === 'string' ? req.query.colours : undefined;
     const sizes = typeof req.query.sizes === 'string' ? req.query.sizes : undefined;
 
     const products = filterCatalog(SHOP_PRODUCTS, segment, colours, sizes);
-    res.json({ products, total: products.length });
+    res.json({ products, segments: SHOP_SEGMENTS, total: products.length });
   });
 
   app.get('/api/products/:slug', (req: Request, res: Response) => {
