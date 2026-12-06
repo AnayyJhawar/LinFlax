@@ -1,5 +1,6 @@
 import { EDITORIAL_MEDIA } from '../data/catalog.ts';
 import { AppLink } from '../lib/router.tsx';
+import { BrandName } from '../components/BrandName.tsx';
 import { EditorialImage } from '../components/EditorialImage.tsx';
 
 interface JourneyStage {
@@ -81,7 +82,7 @@ const JOURNEY_STAGES: JourneyStage[] = [
       'The spinning process determines important characteristics such as yarn thickness, strength and uniformity.',
       'The quality of linen yarn plays an important role in the appearance, texture and performance of the final fabric.',
     ],
-    imageUrl: EDITORIAL_MEDIA.journeyBanner,
+    imageUrl: EDITORIAL_MEDIA.flaxYarnSpool,
     imageAlt: 'Spun natural unbleached linen yarn wound onto a wooden spool beside blue flax blossoms',
   },
   {
@@ -126,24 +127,24 @@ export function JourneyOfLinenPage() {
   return (
     <div className="bg-[var(--ivory)] text-[var(--ink)]">
       {/* Intro Hero Band */}
-      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-16 md:py-24">
-        <div className="linflax-container grid grid-cols-1 items-center gap-12 min-[801px]:grid-cols-12">
+      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-10 md:py-14">
+        <div className="linflax-container grid grid-cols-1 items-center gap-10 min-[801px]:grid-cols-12">
           <div className="min-[801px]:col-span-6">
             <p className="linflax-eyebrow text-[var(--olive)]">THE JOURNEY OF LINEN</p>
-            <h1 className="mt-3 font-serif-editorial text-[clamp(2.4rem,4.5vw,3.9rem)] font-normal italic leading-[1.06] text-[var(--ink)]">
+            <h1 className="mt-2.5 font-serif-editorial text-[clamp(2.3rem,4.3vw,3.6rem)] font-normal italic leading-[1.06] text-[var(--ink)]">
               From Flax to Fabric
             </h1>
-            <p className="mt-5 font-serif-editorial text-[24px] leading-snug text-[var(--olive-dark)]">
+            <p className="mt-4 font-serif-editorial text-[23px] leading-snug text-[var(--olive-dark)]">
               Every thread has a story. Ours begins with nature.
             </p>
-            <div className="mt-5 space-y-4 text-[15px] leading-[1.82] text-[var(--muted)]">
+            <div className="mt-4 space-y-3.5 text-[15px] leading-[1.78] text-[var(--muted)]">
               <p>
                 Long before linen becomes a shirt, it begins its journey as a flax plant. Through
                 nature, careful processing and skilled craftsmanship, flax fibres are transformed
                 into one of the world&apos;s most distinctive natural textiles.
               </p>
               <p>
-                At LINFLAX, we believe understanding the fabric is the first step towards
+                At <BrandName />, we believe understanding the fabric is the first step towards
                 appreciating it.
               </p>
               <p className="font-medium text-[var(--ink)]">Discover the journey behind linen.</p>
@@ -154,7 +155,7 @@ export function JourneyOfLinenPage() {
             <div className="aspect-[16/10] w-full overflow-hidden border border-[var(--line)] bg-[var(--ivory)]">
               <EditorialImage
                 src={EDITORIAL_MEDIA.journeyBanner}
-                alt="Pale blue flax blossoms beside natural linen yarn on woven cloth"
+                alt="Fresh flax blossoms, dried flax stalks, combed raw flax fibres, and hand-woven pure linen cloth on an oak table"
                 fallbackLabel="From Flax to Fabric"
                 loading="eager"
                 className="h-full w-full object-cover"
@@ -166,13 +167,13 @@ export function JourneyOfLinenPage() {
 
       {/* 9 Numbered Stages */}
       <section aria-label="Nine stages from flax to shirt" className="linflax-section">
-        <div className="linflax-container space-y-20 md:space-y-28">
+        <div className="linflax-container space-y-12 md:space-y-16">
           {JOURNEY_STAGES.map((stage, index) => {
             const imageOnRight = index % 2 === 0;
             return (
               <article
                 key={stage.number}
-                className="grid grid-cols-1 items-center gap-10 border-t border-[var(--line)] pt-12 min-[801px]:grid-cols-12 min-[1101px]:gap-16"
+                className="grid grid-cols-1 items-center gap-8 border-t border-[var(--line)] pt-9 min-[801px]:grid-cols-12 min-[1101px]:gap-14"
               >
                 <div
                   className={`${
@@ -225,9 +226,11 @@ export function JourneyOfLinenPage() {
       </section>
 
       {/* Closing Band: THE LINFLAX BELIEF */}
-      <section className="border-t border-[var(--line)] bg-[var(--paper)] py-20 md:py-28">
+      <section className="border-t border-[var(--line)] bg-[var(--paper)] py-12 md:py-16">
         <div className="linflax-container max-w-[780px] text-center">
-          <p className="linflax-eyebrow text-[var(--olive)]">THE LINFLAX BELIEF</p>
+          <p className="linflax-eyebrow text-[var(--olive)]">
+            THE <BrandName /> BELIEF
+          </p>
           <h2 className="mt-3 font-serif-editorial text-[clamp(2.15rem,4vw,3.4rem)] font-normal italic leading-[1.12] text-[var(--ink)]">
             When You Choose Linen, Wear Linen.
           </h2>
@@ -240,7 +243,7 @@ export function JourneyOfLinenPage() {
               traditional knowledge and craftsmanship.
             </p>
             <p>
-              At LINFLAX, we celebrate this journey through thoughtfully designed linen clothing.
+              At <BrandName />, we celebrate this journey through thoughtfully designed linen clothing.
             </p>
           </div>
           <p className="mt-7 font-serif-editorial text-[24px] italic text-[var(--olive-dark)]">

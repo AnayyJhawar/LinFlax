@@ -1,4 +1,5 @@
 import { AppLink } from '../lib/router.tsx';
+import { BrandName, BrandText } from '../components/BrandName.tsx';
 
 const CARE_ANCHORS = [
   { id: 'faq', label: 'FAQ' },
@@ -37,7 +38,7 @@ export function CustomerCarePage() {
   return (
     <div className="bg-[var(--ivory)] text-[var(--ink)]">
       {/* Header Band */}
-      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-14 md:py-20">
+      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-10 md:py-14">
         <div className="linflax-container">
           <p className="linflax-eyebrow text-[var(--olive)]">CLIENT ASSISTANCE</p>
           <h1 className="mt-3 font-serif-editorial text-[clamp(2.3rem,4.3vw,3.6rem)] font-normal italic leading-[1.08] text-[var(--ink)]">
@@ -67,9 +68,9 @@ export function CustomerCarePage() {
       </section>
 
       {/* Anchored Customer Care Sections */}
-      <div className="linflax-container max-w-[960px] divide-y divide-[var(--line)] py-8 md:py-12">
+      <div className="linflax-container max-w-[960px] divide-y divide-[var(--line)] py-4 md:py-6">
         {/* #faq */}
-        <section id="faq" className="scroll-mt-28 py-12">
+        <section id="faq" className="scroll-mt-24 py-8 md:py-10">
           <p className="linflax-eyebrow text-[var(--olive)]">01 · QUESTIONS</p>
           <h2 className="mt-2 font-serif-editorial text-[clamp(1.9rem,3vw,2.6rem)] font-normal text-[var(--ink)]">
             Frequently Asked Questions
@@ -78,24 +79,30 @@ export function CustomerCarePage() {
             {FAQ_ITEMS.map((item) => (
               <div key={item.q} className="border border-[var(--line)] bg-[var(--white)] p-6">
                 <dt className="font-serif-editorial text-[22px] font-medium text-[var(--ink)]">
-                  {item.q}
+                  <BrandText text={item.q} />
                 </dt>
-                <dd className="mt-2.5 text-[14px] leading-[1.8] text-[var(--muted)]">{item.a}</dd>
+                <dd className="mt-2.5 text-[14px] leading-[1.8] text-[var(--muted)]">
+                  <BrandText text={item.a} />
+                </dd>
               </div>
             ))}
           </dl>
         </section>
 
         {/* #returns */}
-        <section id="returns" className="scroll-mt-28 py-12">
+        <section id="returns" className="scroll-mt-24 py-8 md:py-10">
           <p className="linflax-eyebrow text-[var(--olive)]">02 · EASY RETURNS</p>
           <h2 className="mt-2 font-serif-editorial text-[clamp(1.9rem,3vw,2.6rem)] font-normal text-[var(--ink)]">
             Returns &amp; Exchanges
           </h2>
           <div className="mt-5 space-y-4 text-[15px] leading-[1.82] text-[var(--muted)]">
             <p>
-              We stand behind every shirt we craft. If the fit or shade is not quite right, LINFLAX
-              offers <strong className="font-medium text-[var(--ink)]">hassle-free returns and size exchanges within 7 days</strong> of delivery.
+              We stand behind every shirt we craft. If the fit or shade is not quite right,{' '}
+              <BrandName /> offers{' '}
+              <strong className="font-medium text-[var(--ink)]">
+                hassle-free returns and size exchanges within 7 days
+              </strong>{' '}
+              of delivery.
             </p>
             <ul className="space-y-2.5 border-t border-[var(--line)] pt-5 text-[14px]">
               <li>
@@ -116,14 +123,14 @@ export function CustomerCarePage() {
         </section>
 
         {/* #shipping */}
-        <section id="shipping" className="scroll-mt-28 py-12">
+        <section id="shipping" className="scroll-mt-24 py-8 md:py-10">
           <p className="linflax-eyebrow text-[var(--olive)]">03 · DELIVERY</p>
           <h2 className="mt-2 font-serif-editorial text-[clamp(1.9rem,3vw,2.6rem)] font-normal text-[var(--ink)]">
             Shipping
           </h2>
           <div className="mt-5 space-y-4 text-[15px] leading-[1.82] text-[var(--muted)]">
             <p>
-              Every LINFLAX shirt is hand-inspected, steamed, and presented in breathable plastic-free
+              Every <BrandName /> shirt is hand-inspected, steamed, and presented in breathable plastic-free
               packaging designed to reflect the purity of natural flax.
             </p>
             <div className="mt-6 grid grid-cols-1 gap-5 min-[561px]:grid-cols-2">
@@ -152,14 +159,14 @@ export function CustomerCarePage() {
         </section>
 
         {/* #tracking */}
-        <section id="tracking" className="scroll-mt-28 py-12">
+        <section id="tracking" className="scroll-mt-24 py-8 md:py-10">
           <p className="linflax-eyebrow text-[var(--olive)]">04 · DISPATCH STATUS</p>
           <h2 className="mt-2 font-serif-editorial text-[clamp(1.9rem,3vw,2.6rem)] font-normal text-[var(--ink)]">
             Order Tracking
           </h2>
           <div className="mt-5 space-y-4 text-[15px] leading-[1.82] text-[var(--muted)]">
             <p>
-              Once your LINFLAX parcel leaves our studio, you receive an automated tracking link via
+              Once your <BrandName /> parcel leaves our studio, you receive an automated tracking link via
               email and SMS with live courier milestones from dispatch to doorstep.
             </p>
             <p>
@@ -177,7 +184,7 @@ export function CustomerCarePage() {
         </section>
 
         {/* #care-guide */}
-        <section id="care-guide" className="scroll-mt-28 py-12">
+        <section id="care-guide" className="scroll-mt-24 py-8 md:py-10">
           <p className="linflax-eyebrow text-[var(--olive)]">05 · LONGEVITY &amp; SIZING</p>
           <h2 className="mt-2 font-serif-editorial text-[clamp(1.9rem,3vw,2.6rem)] font-normal text-[var(--ink)]">
             Care Guide

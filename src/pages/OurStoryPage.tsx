@@ -1,5 +1,6 @@
 import { EDITORIAL_MEDIA } from '../data/catalog.ts';
 import { AppLink } from '../lib/router.tsx';
+import { BrandName } from '../components/BrandName.tsx';
 import { EditorialImage } from '../components/EditorialImage.tsx';
 
 const CRAFT_FOCUS_POINTS = [
@@ -14,11 +15,11 @@ export function OurStoryPage() {
   return (
     <div className="bg-[var(--ivory)] text-[var(--ink)]">
       {/* Editorial Intro Header */}
-      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-16 md:py-24">
+      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-10 md:py-14">
         <div className="linflax-container max-w-[920px] text-center">
           <p className="linflax-eyebrow text-[var(--olive)]">OUR STORY</p>
           <h1 className="mt-4 font-serif-editorial text-[clamp(2.4rem,4.6vw,4rem)] font-normal italic leading-[1.08] text-[var(--ink)]">
-            The Beginning of LINFLAX
+            The Beginning of <BrandName />
           </h1>
           <p className="mx-auto mt-5 max-w-[600px] text-[15px] leading-[1.8] text-[var(--muted)]">
             A story rooted in nature, pure flax authenticity, and understated everyday elegance.
@@ -30,13 +31,15 @@ export function OurStoryPage() {
       <section className="linflax-section border-b border-[var(--line)]">
         <div className="linflax-container grid grid-cols-1 items-center gap-12 min-[801px]:grid-cols-12 min-[1101px]:gap-20">
           <div className="min-[801px]:col-span-6">
-            <p className="linflax-eyebrow text-[var(--olive)]">01 · THE BEGINNING OF LINFLAX</p>
+            <p className="linflax-eyebrow text-[var(--olive)]">
+              01 · THE BEGINNING OF <BrandName />
+            </p>
             <h2 className="mt-3 font-serif-editorial text-[clamp(2rem,3.4vw,3rem)] font-normal leading-[1.12] text-[var(--ink)]">
               A Story Rooted in Nature.
             </h2>
             <div className="mt-6 space-y-4 text-[15px] leading-[1.85] text-[var(--muted)]">
               <p className="font-medium text-[var(--ink)]">
-                LINFLAX was born from a simple thought – clothing should feel as natural as it
+                <BrandName /> was born from a simple thought – clothing should feel as natural as it
                 looks.
               </p>
               <p>
@@ -53,7 +56,7 @@ export function OurStoryPage() {
                 the modern man.
               </p>
               <p className="font-serif-editorial text-[22px] italic text-[var(--olive-dark)]">
-                And that vision became LINFLAX.
+                And that vision became <BrandName />.
               </p>
             </div>
           </div>
@@ -110,7 +113,7 @@ export function OurStoryPage() {
                 for those who appreciate comfort without compromising on style.
               </p>
               <p>
-                At LINFLAX, we believe that true luxury doesn&apos;t need to be loud. Sometimes, it
+                At <BrandName />, we believe that true luxury doesn&apos;t need to be loud. Sometimes, it
                 is found in the simplicity of a natural fabric.
               </p>
             </div>
@@ -139,7 +142,7 @@ export function OurStoryPage() {
                 and make an informed choice.
               </p>
               <p>
-                LINFLAX is built around this belief – bringing greater awareness, appreciation and
+                <BrandName /> is built around this belief – bringing greater awareness, appreciation and
                 authenticity to linen clothing.
               </p>
             </div>
@@ -206,13 +209,15 @@ export function OurStoryPage() {
       {/* Section 5: What LINFLAX Stands For */}
       <section className="linflax-section border-b border-[var(--line)] bg-[var(--ivory)]">
         <div className="linflax-container max-w-[820px] text-center">
-          <p className="linflax-eyebrow text-[var(--olive)]">05 · WHAT LINFLAX STANDS FOR</p>
+          <p className="linflax-eyebrow text-[var(--olive)]">
+            05 · WHAT <BrandName /> STANDS FOR
+          </p>
           <h2 className="mt-3 font-serif-editorial text-[clamp(2rem,3.4vw,3rem)] font-normal leading-[1.12] text-[var(--ink)]">
             Beyond Fashion. A Way of Choosing.
           </h2>
           <div className="mt-7 space-y-5 text-[15px] leading-[1.85] text-[var(--muted)]">
             <p>
-              LINFLAX represents a conscious appreciation of natural fabrics, timeless dressing and
+              <BrandName /> represents a conscious appreciation of natural fabrics, timeless dressing and
               understated sophistication.
             </p>
             <p>
@@ -227,7 +232,7 @@ export function OurStoryPage() {
       </section>
 
       {/* Section 6: Our Thought */}
-      <section className="bg-[var(--paper)] py-20 md:py-28">
+      <section className="bg-[var(--paper)] py-12 md:py-16">
         <div className="linflax-container max-w-[820px] text-center">
           <p className="linflax-eyebrow text-[var(--olive)]">06 · OUR THOUGHT</p>
           <blockquote className="mt-4 font-serif-editorial text-[clamp(2rem,4vw,3.3rem)] font-normal italic leading-[1.2] text-[var(--ink)]">

@@ -2,7 +2,11 @@ import { useCallback, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { EDITORIAL_MEDIA } from '../data/catalog.ts';
 import { AppLink } from '../lib/router.tsx';
+import { BrandName } from './BrandName.tsx';
 import { EditorialImage } from './EditorialImage.tsx';
+
+const SLIDE_TWO_LINEN_THREADS_IMG =
+  '/src/assets/images/fine_linen_yarn_threads_1796570084081.jpg';
 
 const QUALITY_PILLARS = [
   {
@@ -56,46 +60,49 @@ export function HeroCarousel() {
       aria-label="LINFLAX Campaign Highlights"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative min-h-[min(740px,82svh)] w-full overflow-hidden bg-[#2b2821] text-[var(--white)]"
+      className="relative w-full overflow-hidden bg-[#2b2821] text-[var(--white)]"
     >
-      {/* SLIDE 1: Model in linen shirt */}
+      {/* SLIDE 1: Model in linen shirt — Lighter left-to-right gradient fade + crisp white copy */}
       <div
         role="group"
         aria-roledescription="slide"
-        aria-label="Slide 1 of 3: The Art of Natural Living"
+        aria-label="Slide 1 of 3: Naturally Refined"
         aria-hidden={activeSlide !== 0}
-        className={`absolute inset-0 transition-opacity duration-500 ${
-          activeSlide === 0 ? 'z-10 opacity-100' : 'pointer-events-none z-0 opacity-0'
+        className={`w-full transition-opacity duration-500 ${
+          activeSlide === 0
+            ? 'relative z-10 opacity-100'
+            : 'pointer-events-none absolute inset-0 z-0 opacity-0'
         }`}
       >
         <EditorialImage
           src={EDITORIAL_MEDIA.heroModel}
           alt="Model wearing an ivory pure linen shirt on a sunlit Mediterranean stone terrace"
-          fallbackLabel="The Art of Natural Living."
+          fallbackLabel="Naturally Refined"
           loading="eager"
           decoding="sync"
-          className="h-full w-full object-cover object-[72%_25%] md:object-center"
+          className="absolute inset-0 h-full w-full object-cover object-[72%_25%] md:object-center"
         />
+        {/* Restored, lighter left-to-right dark gradient overlay */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#f7f4ed]/92 via-[#f7f4ed]/60 to-transparent min-[801px]:via-[#f7f4ed]/45"
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(23,26,21,0.42)_0%,rgba(23,26,21,0.15)_45%,rgba(23,26,21,0)_75%)]"
         />
 
-        <div className="linflax-container relative z-10 flex h-full min-h-[min(740px,82svh)] items-center py-20">
-          <div className="max-w-[520px] text-[var(--ink)]">
-            <p className="linflax-eyebrow mb-4 text-[var(--olive-dark)]">
-              Pure European Flax · LINFLAX
+        <div className="linflax-container relative z-10 flex min-h-[min(680px,78svh)] items-center pt-16 pb-24 md:pt-20 md:pb-24">
+          <div className="max-w-[520px] px-10 text-[var(--white)] md:px-14">
+            <p className="linflax-eyebrow mb-4 text-[var(--sand)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.35)]">
+              Pure European Flax · <BrandName />
             </p>
-            <h1 className="font-serif-editorial text-[clamp(2.75rem,5.4vw,4.6rem)] font-normal italic leading-[1.04] text-[var(--ink)]">
-              The Art of Natural Living.
+            <h1 className="font-serif-editorial text-[clamp(2.85rem,5.4vw,4.75rem)] font-normal italic leading-[1.04] text-[var(--white)] drop-shadow-[0_2px_14px_rgba(0,0,0,0.35)]">
+              Naturally Refined
             </h1>
-            <p className="mt-5 max-w-[400px] text-[16px] leading-[1.7] text-[var(--ink)]/85">
+            <p className="mt-4 max-w-[400px] text-[16px] leading-[1.7] text-[var(--white)]/95 drop-shadow-[0_1px_8px_rgba(0,0,0,0.32)]">
               Discover the timeless elegance of linen.
             </p>
-            <div className="mt-9">
+            <div className="mt-8">
               <AppLink
                 to="/shop"
-                className="inline-flex items-center gap-3 whitespace-nowrap bg-[var(--olive-dark)] px-7 py-4 text-[11px] font-semibold tracking-[0.2em] uppercase text-[var(--white)] transition-colors hover:bg-[var(--ink)]"
+                className="inline-flex items-center gap-3 whitespace-nowrap border border-[var(--white)] bg-[var(--white)] px-7 py-3.5 text-[11px] font-semibold tracking-[0.2em] uppercase text-[var(--ink)] transition-colors hover:bg-transparent hover:text-[var(--white)]"
               >
                 <span>Explore the Collection</span>
                 <span aria-hidden="true">→</span>
@@ -105,43 +112,45 @@ export function HeroCarousel() {
         </div>
       </div>
 
-      {/* SLIDE 2: Linen / Flax Crop Photography */}
+      {/* SLIDE 2: Natural Spun Flax Yarn & Linen Threads */}
       <div
         role="group"
         aria-roledescription="slide"
-        aria-label="Slide 2 of 3: Pure Flax Crop Origins"
+        aria-label="Slide 2 of 3: Made for moments that matter"
         aria-hidden={activeSlide !== 1}
-        className={`absolute inset-0 transition-opacity duration-500 ${
-          activeSlide === 1 ? 'z-10 opacity-100' : 'pointer-events-none z-0 opacity-0'
+        className={`w-full transition-opacity duration-500 ${
+          activeSlide === 1
+            ? 'relative z-10 opacity-100'
+            : 'pointer-events-none absolute inset-0 z-0 opacity-0'
         }`}
       >
         <EditorialImage
-          src={EDITORIAL_MEDIA.heroFlaxCrop}
-          alt="Sunlit field of blooming pale blue flax crops stretching across open countryside"
-          fallbackLabel="From Nature's Flax Fields"
-          className="h-full w-full object-cover"
+          src={SLIDE_TWO_LINEN_THREADS_IMG}
+          alt="Fine natural spun European flax linen yarn bobbins and taut pure linen warp threads in golden daylight"
+          fallbackLabel="Made for moments that matter"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#211f18]/84 via-[#211f18]/52 to-[#211f18]/18"
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(23,26,21,0.58)_0%,rgba(23,26,21,0.28)_48%,rgba(23,26,21,0.06)_82%)]"
         />
 
-        <div className="linflax-container relative z-10 flex h-full min-h-[min(740px,82svh)] items-center py-20">
-          <div className="max-w-[580px] text-[var(--white)]">
-            <p className="linflax-eyebrow mb-4 text-[var(--sand)]">
-              02 · Origin in the Flax Crop
+        <div className="linflax-container relative z-10 flex min-h-[min(680px,78svh)] items-center pt-16 pb-24 md:pt-20 md:pb-24">
+          <div className="max-w-[560px] px-10 text-[var(--white)] md:px-14">
+            <p className="linflax-eyebrow mb-4 text-[var(--sand)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.35)]">
+              Spun European Flax · Pure Linen Threads
             </p>
-            <h2 className="font-serif-editorial text-[clamp(2.5rem,5vw,4.35rem)] font-normal leading-[1.06] text-[var(--white)]">
-              Grown by Sun and Rain. Harvested for Purity.
+            <h2 className="font-serif-editorial text-[clamp(2.6rem,5vw,4.35rem)] font-normal italic leading-[1.06] text-[var(--white)] drop-shadow-[0_2px_14px_rgba(0,0,0,0.35)]">
+              Made for moments that matter
             </h2>
-            <p className="mt-5 max-w-[470px] text-[15px] leading-[1.78] text-[var(--white)]/88">
-              Long before linen becomes a shirt, it thrives as slender flax stems crowned with
-              delicate blue blossoms—yielding naturally breathable, enduring fibres.
+            <p className="mt-4 max-w-[440px] text-[15px] leading-[1.78] text-[var(--white)]/92 drop-shadow-[0_1px_8px_rgba(0,0,0,0.3)]">
+              Long-staple flax fibres spun into breathable, resilient yarns crafted to accompany
+              every quiet milestone with effortless ease.
             </p>
-            <div className="mt-9">
+            <div className="mt-8">
               <AppLink
                 to="/journey-of-linen"
-                className="inline-flex items-center gap-3 whitespace-nowrap border border-[var(--white)] bg-[var(--white)] px-7 py-4 text-[11px] font-semibold tracking-[0.2em] uppercase text-[var(--ink)] transition-colors hover:bg-transparent hover:text-[var(--white)]"
+                className="inline-flex items-center gap-3 whitespace-nowrap border border-[var(--white)] bg-[var(--white)] px-7 py-3.5 text-[11px] font-semibold tracking-[0.2em] uppercase text-[var(--ink)] transition-colors hover:bg-transparent hover:text-[var(--white)]"
               >
                 <span>Explore the Journey</span>
                 <span aria-hidden="true">→</span>
@@ -151,62 +160,66 @@ export function HeroCarousel() {
         </div>
       </div>
 
-      {/* SLIDE 3: Three Quality Pillars — Lab Tested, LEA, GSM */}
+      {/* SLIDE 3: 100% European Linen. Thoughtfully crafted — Lab Tested, LEA, GSM */}
       <div
         role="group"
         aria-roledescription="slide"
-        aria-label="Slide 3 of 3: Lab Tested, LEA, and GSM Standards"
+        aria-label="Slide 3 of 3: 100% European Linen. Thoughtfully crafted"
         aria-hidden={activeSlide !== 2}
-        className={`absolute inset-0 transition-opacity duration-500 ${
-          activeSlide === 2 ? 'z-10 opacity-100' : 'pointer-events-none z-0 opacity-0'
+        className={`w-full transition-opacity duration-500 ${
+          activeSlide === 2
+            ? 'relative z-10 opacity-100'
+            : 'pointer-events-none absolute inset-0 z-0 opacity-0'
         }`}
       >
         <EditorialImage
           src={EDITORIAL_MEDIA.heroQualityLoom}
           alt="Pure natural unbleached linen threads woven on a traditional shuttle loom"
-          fallbackLabel="Lab Tested · LEA · GSM"
-          className="h-full w-full object-cover"
+          fallbackLabel="100% European Linen. Thoughtfully crafted"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[#1e1c16]/76"
+          className="absolute inset-0 bg-[#171a15]/68"
         />
 
-        <div className="linflax-container relative z-10 flex h-full min-h-[min(740px,82svh)] flex-col justify-center py-20 text-[var(--white)]">
-          <div className="max-w-[640px]">
-            <p className="linflax-eyebrow mb-3 text-[var(--sand)]">
-              03 · Verified Linen Standards
-            </p>
-            <h2 className="font-serif-editorial text-[clamp(2.25rem,4.4vw,3.75rem)] font-normal leading-[1.08] text-[var(--white)]">
-              Measured Purity in Every Thread.
-            </h2>
-          </div>
+        <div className="linflax-container relative z-10 flex min-h-[min(680px,78svh)] flex-col justify-center pt-14 pb-24 text-[var(--white)] md:pt-18 md:pb-24">
+          <div className="px-10 md:px-14">
+            <div className="max-w-[700px]">
+              <p className="linflax-eyebrow mb-3 text-[var(--sand)]">
+                Verified Linen Standards
+              </p>
+              <h2 className="font-serif-editorial text-[clamp(2.2rem,4.2vw,3.65rem)] font-normal italic leading-[1.08] text-[var(--white)]">
+                100% European Linen. Thoughtfully crafted
+              </h2>
+            </div>
 
-          <div className="mt-9 grid grid-cols-1 gap-5 min-[801px]:grid-cols-3 min-[801px]:gap-7">
-            {QUALITY_PILLARS.map((pillar) => (
-              <div
-                key={pillar.title}
-                className="border border-[var(--white)]/25 bg-[#1b1914]/65 p-6 backdrop-blur-[2px]"
+            <div className="mt-7 grid grid-cols-1 gap-4 min-[801px]:grid-cols-3 min-[801px]:gap-5">
+              {QUALITY_PILLARS.map((pillar) => (
+                <div
+                  key={pillar.title}
+                  className="border border-[var(--white)]/25 bg-[#171a15]/55 p-5 backdrop-blur-[2px]"
+                >
+                  <p className="linflax-eyebrow tabular-nums text-[var(--sand)]">{pillar.code}</p>
+                  <h3 className="mt-1.5 font-serif-editorial text-[26px] font-normal leading-tight text-[var(--white)]">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 text-[13px] leading-[1.65] text-[var(--white)]/85">
+                    {pillar.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-7">
+              <AppLink
+                to="/shop"
+                className="inline-flex items-center gap-3 whitespace-nowrap border border-[var(--white)] bg-[var(--white)] px-7 py-3.5 text-[11px] font-semibold tracking-[0.2em] uppercase text-[var(--ink)] transition-colors hover:bg-transparent hover:text-[var(--white)]"
               >
-                <p className="linflax-eyebrow tabular-nums text-[var(--sand)]">{pillar.code}</p>
-                <h3 className="mt-2 font-serif-editorial text-[30px] font-normal leading-tight text-[var(--white)]">
-                  {pillar.title}
-                </h3>
-                <p className="mt-2.5 text-[13px] leading-[1.7] text-[var(--white)]/82">
-                  {pillar.detail}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8">
-            <AppLink
-              to="/shop"
-              className="inline-flex items-center gap-3 whitespace-nowrap border border-[var(--white)] bg-[var(--white)] px-7 py-3.5 text-[11px] font-semibold tracking-[0.2em] uppercase text-[var(--ink)] transition-colors hover:bg-transparent hover:text-[var(--white)]"
-            >
-              <span>Explore the Collection</span>
-              <span aria-hidden="true">→</span>
-            </AppLink>
+                <span>Explore the Collection</span>
+                <span aria-hidden="true">→</span>
+              </AppLink>
+            </div>
           </div>
         </div>
       </div>
@@ -216,7 +229,7 @@ export function HeroCarousel() {
         type="button"
         onClick={goPrev}
         aria-label="Previous slide"
-        className="absolute left-3 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-[var(--ink)]/25 bg-[var(--ivory)]/88 text-[var(--ink)] transition-colors hover:border-[var(--olive-dark)] hover:bg-[var(--olive-dark)] hover:text-[var(--white)] md:left-6"
+        className="absolute left-3 top-1/2 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-[var(--white)]/35 bg-[#171a15]/35 text-[var(--white)] backdrop-blur-[2px] transition-colors hover:border-[var(--white)] hover:bg-[var(--white)] hover:text-[var(--ink)] md:left-6 md:h-11 md:w-11"
       >
         <ChevronLeft className="h-5 w-5 stroke-[1.6]" />
       </button>
@@ -225,43 +238,39 @@ export function HeroCarousel() {
         type="button"
         onClick={goNext}
         aria-label="Next slide"
-        className="absolute right-3 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-[var(--ink)]/25 bg-[var(--ivory)]/88 text-[var(--ink)] transition-colors hover:border-[var(--olive-dark)] hover:bg-[var(--olive-dark)] hover:text-[var(--white)] md:right-6"
+        className="absolute right-3 top-1/2 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center border border-[var(--white)]/35 bg-[#171a15]/35 text-[var(--white)] backdrop-blur-[2px] transition-colors hover:border-[var(--white)] hover:bg-[var(--white)] hover:text-[var(--ink)] md:right-6 md:h-11 md:w-11"
       >
         <ChevronRight className="h-5 w-5 stroke-[1.6]" />
       </button>
 
-      {/* Bottom Indicator Dots & Slide Index */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-6 z-20">
-        <div className="linflax-container flex items-center justify-between">
-          <div
-            role="tablist"
-            aria-label="Choose hero slide"
-            className="pointer-events-auto flex items-center gap-2.5 bg-[#1c1a15]/45 px-3.5 py-2 backdrop-blur-[2px]"
-          >
-            {[0, 1, 2].map((index) => {
-              const isCurrent = activeSlide === index;
-              return (
-                <button
-                  key={index}
-                  type="button"
-                  role="tab"
-                  aria-selected={isCurrent}
-                  aria-label={`Go to slide ${index + 1}`}
-                  onClick={() => setActiveSlide(index)}
-                  className={`h-2.5 transition-all ${
-                    isCurrent
-                      ? 'w-7 bg-[var(--white)]'
-                      : 'w-2.5 bg-[var(--white)]/45 hover:bg-[var(--white)]/80'
-                  }`}
-                />
-              );
-            })}
-          </div>
-
-          <span className="linflax-eyebrow tabular-nums bg-[#1c1a15]/45 px-3 py-1.5 text-[var(--white)]/90 backdrop-blur-[2px]">
-            0{activeSlide + 1} / 0{SLIDE_COUNT}
-          </span>
-        </div>
+      {/* Small Minimal Circular Indicator Dots (7px diameter, clear of all text & CTA buttons) */}
+      <div
+        role="tablist"
+        aria-label="Choose hero slide"
+        className="absolute inset-x-0 bottom-5 z-20 flex items-center justify-center gap-2"
+      >
+        {[0, 1, 2].map((index) => {
+          const isCurrent = activeSlide === index;
+          return (
+            <button
+              key={index}
+              type="button"
+              role="tab"
+              aria-selected={isCurrent}
+              aria-label={`Go to slide ${index + 1}`}
+              onClick={() => setActiveSlide(index)}
+              className="group inline-flex h-7 w-7 items-center justify-center focus-visible:outline focus-visible:outline-1 focus-visible:outline-[var(--white)]"
+            >
+              <span
+                className={`block h-[7px] w-[7px] rounded-full transition-all duration-200 ${
+                  isCurrent
+                    ? 'scale-110 bg-[var(--white)] shadow-[0_0_0_3px_rgba(255,253,248,0.28)]'
+                    : 'bg-[var(--white)]/45 group-hover:bg-[var(--white)]/80'
+                }`}
+              />
+            </button>
+          );
+        })}
       </div>
     </section>
   );

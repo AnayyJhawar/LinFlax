@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { BRAND_LOGO } from '../data/catalog.ts';
 import { AppLink, useRouter } from '../lib/router.tsx';
+import { BrandName } from './BrandName.tsx';
 
 const NAV_LINKS = [
   { label: 'Shop', to: '/shop' },
@@ -82,9 +83,7 @@ export function Header() {
                 className="h-9 w-auto object-contain mix-blend-multiply md:h-10"
               />
             )}
-            <span className="font-serif-editorial whitespace-nowrap text-[22px] font-medium tracking-[0.26em] text-[var(--ink)] md:text-[25px]">
-              LINFLAX
-            </span>
+            <BrandName className="text-[22px] text-[var(--ink)] md:text-[25px]" />
           </AppLink>
 
           {/* Zone 2: Exact 4 Primary Navigation Links */}
@@ -158,9 +157,7 @@ export function Header() {
                   className="h-8 w-auto object-contain mix-blend-multiply"
                 />
               )}
-              <span className="font-serif-editorial text-[22px] tracking-[0.24em] text-[var(--ink)]">
-                LINFLAX
-              </span>
+              <BrandName className="text-[22px] text-[var(--ink)]" />
             </AppLink>
 
             <button
@@ -177,7 +174,9 @@ export function Header() {
           </div>
 
           <nav aria-label="Mobile pages" className="my-auto flex flex-col gap-6 py-8">
-            <p className="linflax-eyebrow text-[var(--muted)]">Explore LINFLAX</p>
+            <p className="linflax-eyebrow text-[var(--muted)]">
+              Explore <BrandName />
+            </p>
             {NAV_LINKS.map((link) => {
               const isActive = pathname === link.to;
               return (

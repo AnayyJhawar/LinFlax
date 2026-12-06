@@ -10,6 +10,13 @@ export type ShopColour =
 
 export type ShopSize = 'M-40' | 'L-42' | 'XL-44';
 
+export interface ColourVariant {
+  name: ShopColour;
+  hex: string;
+  imageUrl: string;
+  alt: string;
+}
+
 export interface ShopProduct {
   id: string;
   slug: string;
@@ -23,14 +30,16 @@ export interface ShopProduct {
   gsmSpec: string;
   sizes: ShopSize[];
   imageUrl: string;
+  colourVariants: ColourVariant[];
 }
 
 export interface HomepageCollectionCard {
   id: string;
   segment: ShopSegment;
   title: string;
+  tagline: string;
   subtitle: string;
-  swatches: { name: ShopColour; hex: string }[];
+  swatches: ColourVariant[];
   imageUrl: string;
   alt: string;
 }

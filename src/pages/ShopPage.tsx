@@ -7,8 +7,130 @@ import {
   SHOP_SIZES,
 } from '../data/catalog.ts';
 import { fetchShopProducts } from '../lib/api.ts';
-import type { ShopColour, ShopProduct, ShopSegment, ShopSize } from '../types/product.ts';
+import type {
+  ColourVariant,
+  ShopColour,
+  ShopProduct,
+  ShopSegment,
+  ShopSize,
+} from '../types/product.ts';
 import { EditorialImage } from '../components/EditorialImage.tsx';
+
+function ShopProductCard({ product }: { product: ShopProduct }) {
+  const defaultVariant =
+    product.colourVariants.find((v) => v.name === product.colour) ?? product.colourVariants[0];
+
+  const [lockedVariant, setLockedVariant] = useState<ColourVariant>(defaultVariant);
+  const [hoveredVariant, setHoveredVariant] = useState<ColourVariant | null>(null);
+
+  useEffect(() => {
+    const matched =
+      product.colourVariants.find((v) => v.name === product.colour) ?? product.colourVariants[0];
+    setLockedVariant(matched);
+    setHoveredVariant(null);
+  }, [product.id, product.colour, product.colourVariants]);
+
+  const displayedVariant = hoveredVariant ?? lockedVariant;
+
+  return (
+    <article className="flex flex-col border border-[var(--line)] bg-[var(--white)]">
+      <div className="aspect-[3/4] w-full overflow-hidden bg-[var(--paper)]">
+        <EditorialImage
+          src={displayedVariant.imageUrl}
+          alt={displayedVariant.alt}
+          fallbackLabel={`${product.segment} — ${displayedVariant.name}`}
+          className="h-full w-full object-cover object-top transition-opacity duration-200"
+        />
+      </div>
+
+      <div className="flex flex-1 flex-col p-5 md:p-6">
+        {/* Unboxed metadata with typographic separators */}
+        <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium tracking-[0.14em] uppercase text-[var(--olive)]">
+          <span>{product.segment}</span>
+          <span aria-hidden="true">·</span>
+          <span>{product.leaSpec}</span>
+          <span aria-hidden="true">·</span>
+          <span className="tabular-nums">{product.gsmSpec}</span>
+        </div>
+
+        <h3 className="mt-2 font-serif-editorial text-[25px] font-medium leading-tight text-[var(--ink)]">
+          {product.segment} {displayedVariant.name}
+        </h3>
+
+        {/* Interactive Colour Swatches: hover previews, click locks active selection */}
+        <div
+          className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2"
+          role="radiogroup"
+          aria-label={`Choose colour for ${product.name}`}
+        >
+          {product.colourVariants.map((swatch) => {
+            const isLocked = lockedVariant.name === swatch.name;
+            const isPreviewed = displayedVariant.name === swatch.name;
+            return (
+              <button
+                key={swatch.name}
+                type="button"
+                role="radio"
+                aria-checked={isLocked}
+                aria-label={`Select ${swatch.name}`}
+                onMouseEnter={() => setHoveredVariant(swatch)}
+                onMouseLeave={() => setHoveredVariant(null)}
+                onFocus={() => setHoveredVariant(swatch)}
+                onBlur={() => setHoveredVariant(null)}
+                onClick={() => setLockedVariant(swatch)}
+                className={`inline-flex items-center gap-2 py-0.5 text-[12px] transition-colors ${
+                  isLocked
+                    ? 'font-semibold text-[var(--ink)]'
+                    : isPreviewed
+                      ? 'font-medium text-[var(--olive-dark)]'
+                      : 'text-[var(--muted)] hover:text-[var(--ink)]'
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`inline-flex h-4 w-4 items-center justify-center rounded-full border transition-transform ${
+                    isLocked
+                      ? 'scale-110 border-[var(--olive-dark)] p-[2px]'
+                      : isPreviewed
+                        ? 'scale-105 border-[var(--olive)] p-[2px]'
+                        : 'border-[var(--olive)]/40'
+                  }`}
+                >
+                  <span
+                    className="block h-full w-full rounded-full"
+                    style={{ backgroundColor: swatch.hex }}
+                  />
+                </span>
+                <span className={isLocked ? 'border-b border-[var(--olive-dark)] pb-[1px]' : ''}>
+                  {swatch.name}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <p className="mt-3 flex-1 text-[14px] leading-[1.68] text-[var(--muted)]">
+          {product.description}
+        </p>
+
+        {/* Available Sizes: M-40, L-42, XL-44 (presentation only, no cart UI) */}
+        <div className="mt-4 border-t border-[var(--line)] pt-3.5">
+          <p className="linflax-eyebrow text-[var(--muted)]">Available Sizes</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {product.sizes.map((size) => (
+              <span
+                key={size}
+                className="border border-[var(--line)] bg-[var(--ivory)] px-3 py-1 tabular-nums text-[12px] font-medium tracking-[0.06em] text-[var(--ink)]"
+              >
+                {size}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export function ShopPage() {
   const [products, setProducts] = useState<ShopProduct[]>(SHOP_PRODUCTS);
@@ -68,7 +190,7 @@ export function ShopPage() {
   }, [products]);
 
   const filterPanelContent = (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* Segment Filter */}
       <div>
         <h2 className="linflax-eyebrow text-[var(--olive-dark)]">Collection Segment</h2>
@@ -81,7 +203,7 @@ export function ShopPage() {
                 type="button"
                 onClick={() => setSelectedSegment(seg)}
                 aria-pressed={active}
-                className={`flex items-center justify-between border px-3.5 py-2.5 text-left text-[13px] transition-colors ${
+                className={`flex items-center justify-between border px-3.5 py-2 text-left text-[13px] transition-colors ${
                   active
                     ? 'border-[var(--olive-dark)] bg-[var(--olive-dark)] font-medium text-[var(--white)]'
                     : 'border-[var(--line)] bg-[var(--white)] text-[var(--ink)] hover:border-[var(--olive)]'
@@ -96,9 +218,9 @@ export function ShopPage() {
       </div>
 
       {/* Shop by Colour */}
-      <div className="border-t border-[var(--line)] pt-7">
+      <div className="border-t border-[var(--line)] pt-5">
         <h2 className="linflax-eyebrow text-[var(--olive-dark)]">Shop by Colour</h2>
-        <ul className="mt-4 space-y-2.5">
+        <ul className="mt-3.5 space-y-2">
           {SHOP_COLOURS.map(({ name, hex }) => {
             const checked = selectedColours.includes(name);
             return (
@@ -144,9 +266,9 @@ export function ShopPage() {
       </div>
 
       {/* Size Filter: M-40, L-42, XL-44 */}
-      <div className="border-t border-[var(--line)] pt-7">
+      <div className="border-t border-[var(--line)] pt-5">
         <h2 className="linflax-eyebrow text-[var(--olive-dark)]">Size</h2>
-        <div className="mt-4 grid grid-cols-3 gap-2">
+        <div className="mt-3.5 grid grid-cols-3 gap-2">
           {SHOP_SIZES.map((size) => {
             const active = selectedSizes.includes(size);
             return (
@@ -155,7 +277,7 @@ export function ShopPage() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => toggleSize(size)}
-                className={`border py-2.5 text-center tabular-nums text-[12px] font-medium tracking-[0.06em] transition-colors ${
+                className={`border py-2 text-center tabular-nums text-[12px] font-medium tracking-[0.06em] transition-colors ${
                   active
                     ? 'border-[var(--olive-dark)] bg-[var(--olive-dark)] text-[var(--white)]'
                     : 'border-[var(--line)] bg-[var(--white)] text-[var(--ink)] hover:border-[var(--olive-dark)]'
@@ -169,7 +291,7 @@ export function ShopPage() {
       </div>
 
       {hasActiveFilters && (
-        <div className="border-t border-[var(--line)] pt-6">
+        <div className="border-t border-[var(--line)] pt-5">
           <button
             type="button"
             onClick={clearFilters}
@@ -185,13 +307,13 @@ export function ShopPage() {
   return (
     <div className="bg-[var(--ivory)]">
       {/* Page Header Band */}
-      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-14 md:py-20">
+      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-10 md:py-14">
         <div className="linflax-container">
           <p className="linflax-eyebrow text-[var(--olive)]">Pure Flax Tailoring</p>
-          <h1 className="mt-3 font-serif-editorial text-[clamp(2.35rem,4.4vw,3.75rem)] font-normal italic leading-[1.08] text-[var(--ink)]">
+          <h1 className="mt-2.5 font-serif-editorial text-[clamp(2.25rem,4.2vw,3.5rem)] font-normal italic leading-[1.08] text-[var(--ink)]">
             The Linen Collection
           </h1>
-          <p className="mt-4 max-w-[580px] text-[15px] leading-[1.78] text-[var(--muted)]">
+          <p className="mt-3 max-w-[580px] text-[15px] leading-[1.75] text-[var(--muted)]">
             Explore our three signature expressions of 100% lab-tested pure flax—Essential,
             Signature, and Prestige—tailored across sizes M-40, L-42, and XL-44.
           </p>
@@ -199,10 +321,10 @@ export function ShopPage() {
       </section>
 
       {/* Main Sidebar + Segmented Catalog Layout */}
-      <section className="py-12 md:py-16">
+      <section className="linflax-section">
         <div className="linflax-container">
           {/* Mobile Filter Toggle */}
-          <div className="mb-8 flex items-center justify-between border-b border-[var(--line)] pb-4 min-[961px]:hidden">
+          <div className="mb-6 flex items-center justify-between border-b border-[var(--line)] pb-4 min-[961px]:hidden">
             <p className="text-[13px] text-[var(--muted)]">
               Showing <span className="tabular-nums font-medium text-[var(--ink)]">{products.length}</span>{' '}
               {products.length === 1 ? 'shirt' : 'shirts'}
@@ -227,25 +349,22 @@ export function ShopPage() {
           </div>
 
           {mobileFiltersOpen && (
-            <div className="mb-10 border border-[var(--line)] bg-[var(--paper)]/60 p-6 min-[961px]:hidden">
+            <div className="mb-8 border border-[var(--line)] bg-[var(--paper)]/60 p-5 min-[961px]:hidden">
               {filterPanelContent}
             </div>
           )}
 
-          <div className="grid grid-cols-1 gap-12 min-[961px]:grid-cols-[260px_1fr] min-[1101px]:gap-16">
+          <div className="grid grid-cols-1 gap-10 min-[961px]:grid-cols-[256px_1fr] min-[1101px]:gap-14">
             {/* Desktop Left Sidebar Filter */}
-            <aside
-              aria-label="Filter collection"
-              className="hidden min-[961px]:block"
-            >
-              <div className="sticky top-[104px] border border-[var(--line)] bg-[var(--paper)]/55 p-6">
+            <aside aria-label="Filter collection" className="hidden min-[961px]:block">
+              <div className="sticky top-[96px] border border-[var(--line)] bg-[var(--paper)]/55 p-5">
                 {filterPanelContent}
               </div>
             </aside>
 
             {/* Right: 3 Segments (Essential, Signature, Prestige) */}
             <div className="min-w-0">
-              <div className="mb-8 hidden items-center justify-between border-b border-[var(--line)] pb-4 min-[961px]:flex">
+              <div className="mb-7 hidden items-center justify-between border-b border-[var(--line)] pb-3.5 min-[961px]:flex">
                 <p className="text-[13px] text-[var(--muted)]">
                   {loading
                     ? 'Updating collection…'
@@ -257,8 +376,8 @@ export function ShopPage() {
               </div>
 
               {groupedBySegment.length === 0 ? (
-                <div className="border border-[var(--line)] bg-[var(--paper)]/55 p-12 text-center">
-                  <p className="font-serif-editorial text-[28px] italic text-[var(--ink)]">
+                <div className="border border-[var(--line)] bg-[var(--paper)]/55 p-10 text-center">
+                  <p className="font-serif-editorial text-[26px] italic text-[var(--ink)]">
                     No shirts match your current filter selection.
                   </p>
                   <p className="mt-2 text-[14px] text-[var(--muted)]">
@@ -268,23 +387,23 @@ export function ShopPage() {
                   <button
                     type="button"
                     onClick={clearFilters}
-                    className="mt-6 bg-[var(--olive-dark)] px-6 py-3 text-[11px] font-semibold tracking-[0.2em] uppercase text-[var(--white)] transition-colors hover:bg-[var(--ink)]"
+                    className="mt-5 bg-[var(--olive-dark)] px-6 py-3 text-[11px] font-semibold tracking-[0.2em] uppercase text-[var(--white)] transition-colors hover:bg-[var(--ink)]"
                   >
                     View All Shirts
                   </button>
                 </div>
               ) : (
-                <div className="space-y-16">
+                <div className="space-y-12">
                   {groupedBySegment.map((segmentGroup) => (
                     <section
                       key={segmentGroup.key}
                       aria-labelledby={`segment-${segmentGroup.key.toLowerCase()}`}
                     >
-                      <div className="border-b border-[var(--line)] pb-5">
+                      <div className="border-b border-[var(--line)] pb-4">
                         <div className="flex flex-wrap items-baseline justify-between gap-3">
                           <h2
                             id={`segment-${segmentGroup.key.toLowerCase()}`}
-                            className="font-serif-editorial text-[clamp(1.85rem,3vw,2.6rem)] font-normal text-[var(--ink)]"
+                            className="font-serif-editorial text-[clamp(1.8rem,2.9vw,2.5rem)] font-normal text-[var(--ink)]"
                           >
                             {segmentGroup.key}
                           </h2>
@@ -292,70 +411,14 @@ export function ShopPage() {
                             {segmentGroup.subtitle}
                           </span>
                         </div>
-                        <p className="mt-2 max-w-[640px] text-[14px] leading-[1.7] text-[var(--muted)]">
-                          {segmentGroup.description}
+                        <p className="mt-1.5 max-w-[640px] text-[14px] leading-[1.68] text-[var(--muted)]">
+                          {segmentGroup.tagline}
                         </p>
                       </div>
 
-                      <div className="mt-8 grid grid-cols-1 gap-8 min-[561px]:grid-cols-2">
+                      <div className="mt-6 grid grid-cols-1 gap-7 min-[561px]:grid-cols-2">
                         {segmentGroup.items.map((product) => (
-                          <article
-                            key={product.id}
-                            className="flex flex-col border border-[var(--line)] bg-[var(--white)]"
-                          >
-                            <div className="aspect-[3/4] w-full overflow-hidden bg-[var(--paper)]">
-                              <EditorialImage
-                                src={product.imageUrl}
-                                alt={`${product.name} pure flax linen shirt`}
-                                fallbackLabel={product.name}
-                                className="h-full w-full object-cover object-top"
-                              />
-                            </div>
-
-                            <div className="flex flex-1 flex-col p-6">
-                              {/* Unboxed metadata with typographic separators */}
-                              <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium tracking-[0.14em] uppercase text-[var(--olive)]">
-                                <span>{product.segment}</span>
-                                <span aria-hidden="true">·</span>
-                                <span>{product.leaSpec}</span>
-                                <span aria-hidden="true">·</span>
-                                <span className="tabular-nums">{product.gsmSpec}</span>
-                              </div>
-
-                              <h3 className="mt-2 font-serif-editorial text-[26px] font-medium leading-tight text-[var(--ink)]">
-                                {product.name}
-                              </h3>
-
-                              <div className="mt-2.5 flex items-center gap-2.5 text-[13px] text-[var(--ink)]">
-                                <span
-                                  className="inline-block h-3.5 w-3.5 rounded-full border border-[var(--line)]"
-                                  style={{ backgroundColor: product.colourHex }}
-                                />
-                                <span>{product.colour}</span>
-                              </div>
-
-                              <p className="mt-3 flex-1 text-[14px] leading-[1.7] text-[var(--muted)]">
-                                {product.description}
-                              </p>
-
-                              {/* Available Sizes: M-40, L-42, XL-44 (presentation only, no cart UI) */}
-                              <div className="mt-5 border-t border-[var(--line)] pt-4">
-                                <p className="linflax-eyebrow text-[var(--muted)]">
-                                  Available Sizes
-                                </p>
-                                <div className="mt-2.5 flex flex-wrap gap-2">
-                                  {product.sizes.map((size) => (
-                                    <span
-                                      key={size}
-                                      className="border border-[var(--line)] bg-[var(--ivory)] px-3 py-1.5 tabular-nums text-[12px] font-medium tracking-[0.06em] text-[var(--ink)]"
-                                    >
-                                      {size}
-                                    </span>
-                                  ))}
-                                </div>
-                              </div>
-                            </div>
-                          </article>
+                          <ShopProductCard key={product.id} product={product} />
                         ))}
                       </div>
                     </section>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { BrandName, BrandText } from '../components/BrandName.tsx';
 import { submitContactApi } from '../lib/api.ts';
 
 export function ContactPage() {
@@ -34,11 +35,11 @@ export function ContactPage() {
 
   return (
     <div id="contact" className="bg-[var(--ivory)] text-[var(--ink)]">
-      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-14 md:py-20">
+      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-10 md:py-14">
         <div className="linflax-container">
           <p className="linflax-eyebrow text-[var(--olive)]">CLIENT CONCIERGE</p>
           <h1 className="mt-3 font-serif-editorial text-[clamp(2.3rem,4.3vw,3.6rem)] font-normal italic leading-[1.08] text-[var(--ink)]">
-            Contact LINFLAX
+            Contact <BrandName />
           </h1>
           <p className="mt-4 max-w-[540px] text-[15px] leading-[1.78] text-[var(--muted)]">
             Questions about our pure flax weaves, LEA &amp; GSM specifications, or choosing between
@@ -174,9 +175,15 @@ export function ContactPage() {
 
                 <div role="status" aria-live="polite" className="text-[13px]">
                   {status === 'success' && (
-                    <p className="text-[var(--olive-dark)]">{feedback}</p>
+                    <p className="text-[var(--olive-dark)]">
+                      <BrandText text={feedback} />
+                    </p>
                   )}
-                  {status === 'error' && <p className="text-[#8b3a2b]">{feedback}</p>}
+                  {status === 'error' && (
+                    <p className="text-[#8b3a2b]">
+                      <BrandText text={feedback} />
+                    </p>
+                  )}
                 </div>
               </div>
             </form>

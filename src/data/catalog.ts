@@ -1,4 +1,5 @@
 import type {
+  ColourVariant,
   HomepageCollectionCard,
   ShopColour,
   ShopProduct,
@@ -10,10 +11,12 @@ export const BRAND_LOGO = '/Logo.jpeg';
 
 export const EDITORIAL_MEDIA = {
   heroModel: '/src/assets/images/hero_linen_editorial_1795340209824.jpg',
+  heroLinenThreads: '/src/assets/images/hero_linen_threads_1796569349428.jpg',
   heroFlaxCrop: '/src/assets/images/flax_crop_field_1795342045870.jpg',
   heroQualityLoom: '/src/assets/images/linen_loom_weaving_1795342048502.jpg',
   philosophyFabric: '/src/assets/images/linen_fabric_drape_1795342046573.jpg',
-  journeyBanner: '/src/assets/images/flax_flower_yarn_1795342047524.jpg',
+  journeyBanner: '/src/assets/images/flax_to_fabric_craft_1796569350219.jpg',
+  flaxYarnSpool: '/src/assets/images/flax_flower_yarn_1795342047524.jpg',
   modernLivingModel: '/src/assets/images/about_linen_portrait_1795340209899.jpg',
   preFooterLinen: '/src/assets/images/linen_fabric_drape_1795342046573.jpg',
   fabricMacro: '/src/assets/images/about_fabric_macro_1795340209263.jpg',
@@ -23,71 +26,112 @@ export const EDITORIAL_MEDIA = {
   shirtClassicWhite: '/src/assets/images/shirt_ivory_classic_1795340211158.jpg',
   shirtNaturalBeige: '/src/assets/images/shirt_sandstone_edit_1795340211399.jpg',
   shirtOliveGreen: '/src/assets/images/shirt_weekend_essential_1795340209478.jpg',
+  shirtKhaki: '/src/assets/images/shirt_khaki_linen_1796569352067.jpg',
   shirtSlateBlue: '/src/assets/images/shirt_coastal_blue_1795340209540.jpg',
   shirtRust: '/src/assets/images/shirt_rust_linen_1795342049315.jpg',
 } as const;
+
+const ESSENTIAL_VARIANTS: ColourVariant[] = [
+  {
+    name: 'Classic White',
+    hex: '#f4f0e6',
+    imageUrl: EDITORIAL_MEDIA.shirtClassicWhite,
+    alt: 'Model wearing an Essential Classic White pure flax linen shirt',
+  },
+  {
+    name: 'Natural Beige',
+    hex: '#d7c8b0',
+    imageUrl: EDITORIAL_MEDIA.shirtNaturalBeige,
+    alt: 'Model wearing an Essential Natural Beige pure flax linen shirt',
+  },
+];
+
+const SIGNATURE_VARIANTS: ColourVariant[] = [
+  {
+    name: 'Olive Green',
+    hex: '#717257',
+    imageUrl: EDITORIAL_MEDIA.shirtOliveGreen,
+    alt: 'Model wearing a Signature Olive Green pure flax linen shirt',
+  },
+  {
+    name: 'Khaki',
+    hex: '#b6a382',
+    imageUrl: EDITORIAL_MEDIA.shirtKhaki,
+    alt: 'Model wearing a Signature Khaki pure flax linen shirt',
+  },
+];
+
+const PRESTIGE_VARIANTS: ColourVariant[] = [
+  {
+    name: 'Slate Blue',
+    hex: '#5f7e94',
+    imageUrl: EDITORIAL_MEDIA.shirtSlateBlue,
+    alt: 'Model wearing a Prestige Slate Blue pure flax linen shirt',
+  },
+  {
+    name: 'Rust',
+    hex: '#944e37',
+    imageUrl: EDITORIAL_MEDIA.shirtRust,
+    alt: 'Model wearing a Prestige Rust pure flax linen shirt',
+  },
+];
 
 export const HOMEPAGE_COLLECTION_CARDS: HomepageCollectionCard[] = [
   {
     id: 'essential',
     segment: 'Essential',
     title: 'Essential',
+    tagline: 'Timeless everyday linen.',
     subtitle: 'Classic White / Natural Beige',
-    swatches: [
-      { name: 'Classic White', hex: '#f4f0e6' },
-      { name: 'Natural Beige', hex: '#d7c8b0' },
-    ],
-    imageUrl: EDITORIAL_MEDIA.shirtClassicWhite,
-    alt: 'Model wearing an Essential Classic White pure flax linen shirt',
+    swatches: ESSENTIAL_VARIANTS,
+    imageUrl: ESSENTIAL_VARIANTS[0].imageUrl,
+    alt: ESSENTIAL_VARIANTS[0].alt,
   },
   {
     id: 'signature',
     segment: 'Signature',
     title: 'Signature',
+    tagline: 'Refined colors and versatile styling',
     subtitle: 'Olive Green / Khaki',
-    swatches: [
-      { name: 'Olive Green', hex: '#717257' },
-      { name: 'Khaki', hex: '#b6a382' },
-    ],
-    imageUrl: EDITORIAL_MEDIA.shirtOliveGreen,
-    alt: 'Model wearing a Signature Olive Green pure flax linen shirt',
+    swatches: SIGNATURE_VARIANTS,
+    imageUrl: SIGNATURE_VARIANTS[0].imageUrl,
+    alt: SIGNATURE_VARIANTS[0].alt,
   },
   {
     id: 'prestige',
     segment: 'Prestige',
     title: 'Prestige',
+    tagline: 'Elevated colors and distinctive details',
     subtitle: 'Slate Blue / Rust',
-    swatches: [
-      { name: 'Slate Blue', hex: '#5f7e94' },
-      { name: 'Rust', hex: '#944e37' },
-    ],
-    imageUrl: EDITORIAL_MEDIA.shirtSlateBlue,
-    alt: 'Model wearing a Prestige Slate Blue pure flax linen shirt',
+    swatches: PRESTIGE_VARIANTS,
+    imageUrl: PRESTIGE_VARIANTS[0].imageUrl,
+    alt: PRESTIGE_VARIANTS[0].alt,
   },
 ];
 
 export const SHOP_SEGMENTS: {
   key: ShopSegment;
+  tagline: string;
   subtitle: string;
   description: string;
 }[] = [
   {
     key: 'Essential',
+    tagline: 'Timeless everyday linen.',
     subtitle: 'Classic White / Natural Beige',
-    description:
-      'Foundational pure flax shirts woven for effortless daily rotation and crisp, sunlit versatility.',
+    description: 'Timeless everyday linen.',
   },
   {
     key: 'Signature',
+    tagline: 'Refined colors and versatile styling',
     subtitle: 'Olive Green / Khaki',
-    description:
-      'Grounded botanical tones in fine long-staple linen, tailored for calm presence from weekday to weekend.',
+    description: 'Refined colors and versatile styling',
   },
   {
     key: 'Prestige',
+    tagline: 'Elevated colors and distinctive details',
     subtitle: 'Slate Blue / Rust',
-    description:
-      'Our finest high-LEA European flax weaves in deep mineral-washed tones with luminous natural drape.',
+    description: 'Elevated colors and distinctive details',
   },
 ];
 
@@ -110,13 +154,14 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     segment: 'Essential',
     colour: 'Classic White',
     colourHex: '#f4f0e6',
-    tagline: 'Pure unbleached daylight crispness with a tailored soft collar.',
+    tagline: 'Timeless everyday linen.',
     description:
       'Woven from 100% lab-tested European flax for clean breathability and effortless everyday polish.',
     leaSpec: '60 LEA Pure Flax',
     gsmSpec: '155 GSM',
     sizes: ['M-40', 'L-42', 'XL-44'],
     imageUrl: EDITORIAL_MEDIA.shirtClassicWhite,
+    colourVariants: ESSENTIAL_VARIANTS,
   },
   {
     id: 'lfx-essential-beige',
@@ -125,13 +170,14 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     segment: 'Essential',
     colour: 'Natural Beige',
     colourHex: '#d7c8b0',
-    tagline: 'Warm oatmeal sandstone linen showcasing organic flax slub character.',
+    tagline: 'Timeless everyday linen.',
     description:
       'Pre-washed for immediate softness and a relaxed, architectural drape across warm afternoons.',
     leaSpec: '60 LEA Pure Flax',
     gsmSpec: '160 GSM',
     sizes: ['M-40', 'L-42', 'XL-44'],
     imageUrl: EDITORIAL_MEDIA.shirtNaturalBeige,
+    colourVariants: ESSENTIAL_VARIANTS,
   },
   {
     id: 'lfx-signature-olive',
@@ -140,13 +186,14 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     segment: 'Signature',
     colour: 'Olive Green',
     colourHex: '#717257',
-    tagline: 'Weathered olive-leaf linen cut for understated modern composure.',
+    tagline: 'Refined colors and versatile styling',
     description:
       'Small-batch dyed pure flax with fine single-needle seams and natural mother-of-pearl buttons.',
     leaSpec: '70 LEA Pure Flax',
     gsmSpec: '165 GSM',
     sizes: ['M-40', 'L-42', 'XL-44'],
     imageUrl: EDITORIAL_MEDIA.shirtOliveGreen,
+    colourVariants: SIGNATURE_VARIANTS,
   },
   {
     id: 'lfx-signature-khaki',
@@ -155,13 +202,14 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     segment: 'Signature',
     colour: 'Khaki',
     colourHex: '#b6a382',
-    tagline: 'Sun-warmed earth khaki with structured collar roll and airy weave.',
+    tagline: 'Refined colors and versatile styling',
     description:
       'Balances tailored refinement with lived-in ease—equally suited to studio days and unhurried travel.',
     leaSpec: '70 LEA Pure Flax',
     gsmSpec: '165 GSM',
     sizes: ['M-40', 'L-42', 'XL-44'],
-    imageUrl: EDITORIAL_MEDIA.modernLivingModel,
+    imageUrl: EDITORIAL_MEDIA.shirtKhaki,
+    colourVariants: SIGNATURE_VARIANTS,
   },
   {
     id: 'lfx-prestige-slate',
@@ -170,13 +218,14 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     segment: 'Prestige',
     colour: 'Slate Blue',
     colourHex: '#5f7e94',
-    tagline: 'Coastal mineral slate blue spun from extra-long staple flax.',
+    tagline: 'Elevated colors and distinctive details',
     description:
       'Luminous high-LEA linen offering an exceptionally smooth handfeel and poised drape.',
     leaSpec: '80 LEA Pure Flax',
     gsmSpec: '150 GSM',
     sizes: ['M-40', 'L-42', 'XL-44'],
     imageUrl: EDITORIAL_MEDIA.shirtSlateBlue,
+    colourVariants: PRESTIGE_VARIANTS,
   },
   {
     id: 'lfx-prestige-rust',
@@ -185,12 +234,13 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     segment: 'Prestige',
     colour: 'Rust',
     colourHex: '#944e37',
-    tagline: 'Deep terracotta rust linen rich in warmth and natural depth.',
+    tagline: 'Elevated colors and distinctive details',
     description:
       'Crafted from our finest lab-certified flax yarn for evening dinners, warm seasons, and lasting character.',
     leaSpec: '80 LEA Pure Flax',
     gsmSpec: '155 GSM',
     sizes: ['M-40', 'L-42', 'XL-44'],
     imageUrl: EDITORIAL_MEDIA.shirtRust,
+    colourVariants: PRESTIGE_VARIANTS,
   },
 ];
