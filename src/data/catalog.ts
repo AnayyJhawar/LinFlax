@@ -29,6 +29,11 @@ export const EDITORIAL_MEDIA = {
   shirtKhaki: '/src/assets/images/shirt_khaki_linen_1796569352067.jpg',
   shirtSlateBlue: '/src/assets/images/shirt_coastal_blue_1795340209540.jpg',
   shirtRust: '/src/assets/images/shirt_rust_linen_1795342049315.jpg',
+  journeyHarvesting: '/src/assets/images/journey_harvesting_flax_1796787766930.jpg',
+  journeyRetting: '/src/assets/images/journey_retting_flax_1796787768476.jpg',
+  journeyBreakingScutching: '/src/assets/images/journey_breaking_scutching_1796787768346.jpg',
+  journeyHackling: '/src/assets/images/journey_hackling_fibres_1796787768775.jpg',
+  journeyFabricToShirt: '/src/assets/images/journey_fabric_to_shirt_1796787771194.jpg',
 } as const;
 
 const ESSENTIAL_VARIANTS: ColourVariant[] = [

@@ -1,5 +1,4 @@
 import { AppLink } from '../lib/router.tsx';
-import { BrandName, BrandText } from '../components/BrandName.tsx';
 
 const CARE_ANCHORS = [
   { id: 'faq', label: 'FAQ' },
@@ -71,7 +70,7 @@ export function CustomerCarePage() {
       <div className="linflax-container max-w-[960px] divide-y divide-[var(--line)] py-4 md:py-6">
         {/* #faq */}
         <section id="faq" className="scroll-mt-24 py-8 md:py-10">
-          <p className="linflax-eyebrow text-[var(--olive)]">01 · QUESTIONS</p>
+          <p className="linflax-eyebrow text-[var(--olive)]">QUESTIONS</p>
           <h2 className="mt-2 font-serif-editorial text-[clamp(1.9rem,3vw,2.6rem)] font-normal text-[var(--ink)]">
             Frequently Asked Questions
           </h2>
@@ -79,11 +78,9 @@ export function CustomerCarePage() {
             {FAQ_ITEMS.map((item) => (
               <div key={item.q} className="border border-[var(--line)] bg-[var(--white)] p-6">
                 <dt className="font-serif-editorial text-[22px] font-medium text-[var(--ink)]">
-                  <BrandText text={item.q} />
+                  {item.q}
                 </dt>
-                <dd className="mt-2.5 text-[14px] leading-[1.8] text-[var(--muted)]">
-                  <BrandText text={item.a} />
-                </dd>
+                <dd className="mt-2.5 text-[14px] leading-[1.8] text-[var(--muted)]">{item.a}</dd>
               </div>
             ))}
           </dl>
@@ -91,14 +88,14 @@ export function CustomerCarePage() {
 
         {/* #returns */}
         <section id="returns" className="scroll-mt-24 py-8 md:py-10">
-          <p className="linflax-eyebrow text-[var(--olive)]">02 · EASY RETURNS</p>
+          <p className="linflax-eyebrow text-[var(--olive)]">EASY RETURNS</p>
           <h2 className="mt-2 font-serif-editorial text-[clamp(1.9rem,3vw,2.6rem)] font-normal text-[var(--ink)]">
             Returns &amp; Exchanges
           </h2>
           <div className="mt-5 space-y-4 text-[15px] leading-[1.82] text-[var(--muted)]">
             <p>
-              We stand behind every shirt we craft. If the fit or shade is not quite right,{' '}
-              <BrandName /> offers{' '}
+              We stand behind every shirt we craft. If the fit or shade is not quite right, LINFLAX
+              offers{' '}
               <strong className="font-medium text-[var(--ink)]">
                 hassle-free returns and size exchanges within 7 days
               </strong>{' '}
@@ -124,14 +121,14 @@ export function CustomerCarePage() {
 
         {/* #shipping */}
         <section id="shipping" className="scroll-mt-24 py-8 md:py-10">
-          <p className="linflax-eyebrow text-[var(--olive)]">03 · DELIVERY</p>
+          <p className="linflax-eyebrow text-[var(--olive)]">DELIVERY</p>
           <h2 className="mt-2 font-serif-editorial text-[clamp(1.9rem,3vw,2.6rem)] font-normal text-[var(--ink)]">
             Shipping
           </h2>
           <div className="mt-5 space-y-4 text-[15px] leading-[1.82] text-[var(--muted)]">
             <p>
-              Every <BrandName /> shirt is hand-inspected, steamed, and presented in breathable plastic-free
-              packaging designed to reflect the purity of natural flax.
+              Every LINFLAX shirt is hand-inspected, steamed, and presented in breathable
+              plastic-free packaging designed to reflect the purity of natural flax.
             </p>
             <div className="mt-6 grid grid-cols-1 gap-5 min-[561px]:grid-cols-2">
               <div className="border border-[var(--line)] bg-[var(--white)] p-6">
@@ -160,13 +157,13 @@ export function CustomerCarePage() {
 
         {/* #tracking */}
         <section id="tracking" className="scroll-mt-24 py-8 md:py-10">
-          <p className="linflax-eyebrow text-[var(--olive)]">04 · DISPATCH STATUS</p>
+          <p className="linflax-eyebrow text-[var(--olive)]">DISPATCH STATUS</p>
           <h2 className="mt-2 font-serif-editorial text-[clamp(1.9rem,3vw,2.6rem)] font-normal text-[var(--ink)]">
             Order Tracking
           </h2>
           <div className="mt-5 space-y-4 text-[15px] leading-[1.82] text-[var(--muted)]">
             <p>
-              Once your <BrandName /> parcel leaves our studio, you receive an automated tracking link via
+              Once your LINFLAX parcel leaves our studio, you receive an automated tracking link via
               email and SMS with live courier milestones from dispatch to doorstep.
             </p>
             <p>
@@ -185,7 +182,7 @@ export function CustomerCarePage() {
 
         {/* #care-guide */}
         <section id="care-guide" className="scroll-mt-24 py-8 md:py-10">
-          <p className="linflax-eyebrow text-[var(--olive)]">05 · LONGEVITY &amp; SIZING</p>
+          <p className="linflax-eyebrow text-[var(--olive)]">LONGEVITY &amp; SIZING</p>
           <h2 className="mt-2 font-serif-editorial text-[clamp(1.9rem,3vw,2.6rem)] font-normal text-[var(--ink)]">
             Care Guide
           </h2>

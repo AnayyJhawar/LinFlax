@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { EDITORIAL_MEDIA } from '../data/catalog.ts';
 import { AppLink } from '../lib/router.tsx';
-import { BrandName } from './BrandName.tsx';
 import { EditorialImage } from './EditorialImage.tsx';
 
 const SLIDE_TWO_LINEN_THREADS_IMG =
@@ -10,19 +9,16 @@ const SLIDE_TWO_LINEN_THREADS_IMG =
 
 const QUALITY_PILLARS = [
   {
-    code: '01',
     title: 'Lab Tested',
     detail:
       'Every fabric batch is independently lab-certified for 100% pure flax authenticity—free from hidden synthetic blends.',
   },
   {
-    code: '02',
     title: 'LEA',
     detail:
       'High-LEA long-staple linen yarn count measuring fibre fineness, creating a smoother handfeel and naturally luminous weave.',
   },
   {
-    code: '03',
     title: 'GSM',
     detail:
       'Thoughtfully calibrated grams-per-square-metre fabric weight balancing airy summer breathability with lasting tailored structure.',
@@ -91,7 +87,7 @@ export function HeroCarousel() {
         <div className="linflax-container relative z-10 flex min-h-[min(680px,78svh)] items-center pt-16 pb-24 md:pt-20 md:pb-24">
           <div className="max-w-[520px] px-10 text-[var(--white)] md:px-14">
             <p className="linflax-eyebrow mb-4 text-[var(--sand)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.35)]">
-              Pure European Flax · <BrandName />
+              Pure European Flax · LINFLAX
             </p>
             <h1 className="font-serif-editorial text-[clamp(2.85rem,5.4vw,4.75rem)] font-normal italic leading-[1.04] text-[var(--white)] drop-shadow-[0_2px_14px_rgba(0,0,0,0.35)]">
               Naturally Refined
@@ -200,8 +196,7 @@ export function HeroCarousel() {
                   key={pillar.title}
                   className="border border-[var(--white)]/25 bg-[#171a15]/55 p-5 backdrop-blur-[2px]"
                 >
-                  <p className="linflax-eyebrow tabular-nums text-[var(--sand)]">{pillar.code}</p>
-                  <h3 className="mt-1.5 font-serif-editorial text-[26px] font-normal leading-tight text-[var(--white)]">
+                  <h3 className="font-serif-editorial text-[26px] font-normal leading-tight text-[var(--white)]">
                     {pillar.title}
                   </h3>
                   <p className="mt-2 text-[13px] leading-[1.65] text-[var(--white)]/85">

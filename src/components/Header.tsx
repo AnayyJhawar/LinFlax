@@ -174,9 +174,7 @@ export function Header() {
           </div>
 
           <nav aria-label="Mobile pages" className="my-auto flex flex-col gap-6 py-8">
-            <p className="linflax-eyebrow text-[var(--muted)]">
-              Explore <BrandName />
-            </p>
+            <p className="linflax-eyebrow text-[var(--muted)]">Explore LINFLAX</p>
             {NAV_LINKS.map((link) => {
               const isActive = pathname === link.to;
               return (

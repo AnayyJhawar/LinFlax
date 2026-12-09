@@ -3,7 +3,7 @@ import { ArrowRight, Leaf, Lock, RotateCcw } from 'lucide-react';
 import { BRAND_LOGO, EDITORIAL_MEDIA } from '../data/catalog.ts';
 import { subscribeNewsletterApi } from '../lib/api.ts';
 import { AppLink } from '../lib/router.tsx';
-import { BrandName, BrandText } from './BrandName.tsx';
+import { BrandName } from './BrandName.tsx';
 import { EditorialImage } from './EditorialImage.tsx';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -148,8 +148,8 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[var(--line)] bg-[var(--footer-bg)] text-[var(--ink)]">
-      {/* Pre-Footer Brand Band: Textured Linen Backdrop + LF Logo + Tagline */}
-      <div className="relative overflow-hidden border-b border-[var(--line)] py-10 text-center md:py-12">
+      {/* Pre-Footer Brand Band: Compact Textured Linen Backdrop + LF Logo + Tagline */}
+      <div className="relative overflow-hidden border-b border-[var(--line)] py-7 text-center md:py-8">
         <div className="absolute inset-0">
           <EditorialImage
             src={EDITORIAL_MEDIA.preFooterLinen}
@@ -166,15 +166,15 @@ export function Footer() {
               src={BRAND_LOGO}
               alt="LINFLAX Emblem"
               onError={() => setLogoError(true)}
-              className="h-12 w-auto object-contain mix-blend-multiply md:h-14"
+              className="h-9 w-auto object-contain mix-blend-multiply md:h-10"
             />
           )}
-          <p className="mt-2.5 text-[24px] text-[var(--ink)] md:text-[28px]">
+          <p className="mt-2 text-[20px] text-[var(--ink)] md:text-[23px]">
             <BrandName />
           </p>
-          <div className="mt-2.5 flex w-full max-w-[460px] items-center justify-center gap-4">
+          <div className="mt-1.5 flex w-full max-w-[420px] items-center justify-center gap-3.5">
             <span aria-hidden="true" className="h-px flex-1 bg-[var(--line)]" />
-            <p className="font-serif-editorial text-[16px] italic text-[var(--olive-dark)] md:text-[18px]">
+            <p className="font-serif-editorial text-[15px] italic text-[var(--olive-dark)] md:text-[16px]">
               Rooted in Nature, Crafted for Modern Living.
             </p>
             <span aria-hidden="true" className="h-px flex-1 bg-[var(--line)]" />
@@ -182,7 +182,7 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Main 4-Column Footer (Stay in Touch | Explore | Customer Care | Brand Promise) */}
+      {/* Main 4-Column Footer (Stay in Touch | Discover | Customer Care | Brand Promise) */}
       <div className="linflax-container pt-10 pb-8 md:pt-12 md:pb-10">
         <div className="grid grid-cols-1 gap-10 min-[561px]:grid-cols-2 min-[1101px]:grid-cols-[1.5fr_1fr_1fr_1.15fr] min-[1101px]:gap-10">
           {/* Column 1: Stay in Touch */}
@@ -234,15 +234,9 @@ export function Footer() {
                 className="mt-2 min-h-[18px] text-[12px]"
               >
                 {status === 'success' && (
-                  <p className="text-[var(--olive-dark)]">
-                    <BrandText text={feedback} />
-                  </p>
+                  <p className="text-[var(--olive-dark)]">{feedback}</p>
                 )}
-                {status === 'error' && (
-                  <p className="text-[#8b3a2b]">
-                    <BrandText text={feedback} />
-                  </p>
-                )}
+                {status === 'error' && <p className="text-[#8b3a2b]">{feedback}</p>}
               </div>
             </form>
 
@@ -264,42 +258,44 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Explore */}
+          {/* Column 2: Discover */}
           <div>
             <h3 className="font-serif-editorial text-[22px] font-medium italic text-[var(--ink)]">
-              Explore
+              Discover
             </h3>
-            <ul className="mt-3.5 space-y-2 text-[14px] text-[var(--ink)]">
-              <li>
-                <AppLink to="/shop" className="linflax-link-underline hover:text-[var(--olive)]">
-                  Shop
-                </AppLink>
-              </li>
-              <li>
-                <AppLink
-                  to="/our-story"
-                  className="linflax-link-underline hover:text-[var(--olive)]"
-                >
-                  Our Story
-                </AppLink>
-              </li>
-              <li>
-                <AppLink
-                  to="/journey-of-linen"
-                  className="linflax-link-underline hover:text-[var(--olive)]"
-                >
-                  Journey of Linen
-                </AppLink>
-              </li>
-              <li>
-                <AppLink
-                  to="/contact"
-                  className="linflax-link-underline hover:text-[var(--olive)]"
-                >
-                  Contact Us
-                </AppLink>
-              </li>
-            </ul>
+            <nav aria-label="Discover">
+              <ul className="mt-3.5 space-y-2 text-[14px] text-[var(--ink)]">
+                <li>
+                  <AppLink to="/shop" className="linflax-link-underline hover:text-[var(--olive)]">
+                    Shop
+                  </AppLink>
+                </li>
+                <li>
+                  <AppLink
+                    to="/our-story"
+                    className="linflax-link-underline hover:text-[var(--olive)]"
+                  >
+                    Our Story
+                  </AppLink>
+                </li>
+                <li>
+                  <AppLink
+                    to="/journey-of-linen"
+                    className="linflax-link-underline hover:text-[var(--olive)]"
+                  >
+                    Journey of Linen
+                  </AppLink>
+                </li>
+                <li>
+                  <AppLink
+                    to="/contact"
+                    className="linflax-link-underline hover:text-[var(--olive)]"
+                  >
+                    Contact Us
+                  </AppLink>
+                </li>
+              </ul>
+            </nav>
           </div>
 
           {/* Column 3: Customer Care */}

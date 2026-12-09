@@ -43,75 +43,71 @@ function ShopProductCard({ product }: { product: ShopProduct }) {
         />
       </div>
 
-      <div className="flex flex-1 flex-col p-5 md:p-6">
-        {/* Unboxed metadata with typographic separators */}
-        <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium tracking-[0.14em] uppercase text-[var(--olive)]">
-          <span>{product.segment}</span>
-          <span aria-hidden="true">·</span>
-          <span>{product.leaSpec}</span>
-          <span aria-hidden="true">·</span>
-          <span className="tabular-nums">{product.gsmSpec}</span>
-        </div>
+      <div className="flex flex-1 flex-col justify-between p-4 md:p-5">
+        <div>
+          {/* Clean fabric metadata without repeating the section category */}
+          <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium tracking-[0.14em] uppercase text-[var(--olive)]">
+            <span>{product.leaSpec}</span>
+            <span aria-hidden="true">·</span>
+            <span className="tabular-nums">{product.gsmSpec}</span>
+          </div>
 
-        <h3 className="mt-2 font-serif-editorial text-[25px] font-medium leading-tight text-[var(--ink)]">
-          {product.segment} {displayedVariant.name}
-        </h3>
+          <h3 className="mt-1.5 font-serif-editorial text-[24px] font-medium leading-tight text-[var(--ink)]">
+            {displayedVariant.name}
+          </h3>
 
-        {/* Interactive Colour Swatches: hover previews, click locks active selection */}
-        <div
-          className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2"
-          role="radiogroup"
-          aria-label={`Choose colour for ${product.name}`}
-        >
-          {product.colourVariants.map((swatch) => {
-            const isLocked = lockedVariant.name === swatch.name;
-            const isPreviewed = displayedVariant.name === swatch.name;
-            return (
-              <button
-                key={swatch.name}
-                type="button"
-                role="radio"
-                aria-checked={isLocked}
-                aria-label={`Select ${swatch.name}`}
-                onMouseEnter={() => setHoveredVariant(swatch)}
-                onMouseLeave={() => setHoveredVariant(null)}
-                onFocus={() => setHoveredVariant(swatch)}
-                onBlur={() => setHoveredVariant(null)}
-                onClick={() => setLockedVariant(swatch)}
-                className={`inline-flex items-center gap-2 py-0.5 text-[12px] transition-colors ${
-                  isLocked
-                    ? 'font-semibold text-[var(--ink)]'
-                    : isPreviewed
-                      ? 'font-medium text-[var(--olive-dark)]'
-                      : 'text-[var(--muted)] hover:text-[var(--ink)]'
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`inline-flex h-4 w-4 items-center justify-center rounded-full border transition-transform ${
+          {/* Interactive Colour Swatches: hover previews, click locks active selection */}
+          <div
+            className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2"
+            role="radiogroup"
+            aria-label={`Choose colour for ${displayedVariant.name}`}
+          >
+            {product.colourVariants.map((swatch) => {
+              const isLocked = lockedVariant.name === swatch.name;
+              const isPreviewed = displayedVariant.name === swatch.name;
+              return (
+                <button
+                  key={swatch.name}
+                  type="button"
+                  role="radio"
+                  aria-checked={isLocked}
+                  aria-label={`Select ${swatch.name}`}
+                  onMouseEnter={() => setHoveredVariant(swatch)}
+                  onMouseLeave={() => setHoveredVariant(null)}
+                  onFocus={() => setHoveredVariant(swatch)}
+                  onBlur={() => setHoveredVariant(null)}
+                  onClick={() => setLockedVariant(swatch)}
+                  className={`inline-flex items-center gap-2 py-0.5 text-[12px] transition-colors ${
                     isLocked
-                      ? 'scale-110 border-[var(--olive-dark)] p-[2px]'
+                      ? 'font-semibold text-[var(--ink)]'
                       : isPreviewed
-                        ? 'scale-105 border-[var(--olive)] p-[2px]'
-                        : 'border-[var(--olive)]/40'
+                        ? 'font-medium text-[var(--olive-dark)]'
+                        : 'text-[var(--muted)] hover:text-[var(--ink)]'
                   }`}
                 >
                   <span
-                    className="block h-full w-full rounded-full"
-                    style={{ backgroundColor: swatch.hex }}
-                  />
-                </span>
-                <span className={isLocked ? 'border-b border-[var(--olive-dark)] pb-[1px]' : ''}>
-                  {swatch.name}
-                </span>
-              </button>
-            );
-          })}
+                    aria-hidden="true"
+                    className={`inline-flex h-4 w-4 items-center justify-center rounded-full border transition-transform ${
+                      isLocked
+                        ? 'scale-110 border-[var(--olive-dark)] p-[2px]'
+                        : isPreviewed
+                          ? 'scale-105 border-[var(--olive)] p-[2px]'
+                          : 'border-[var(--olive)]/40'
+                    }`}
+                  >
+                    <span
+                      className="block h-full w-full rounded-full"
+                      style={{ backgroundColor: swatch.hex }}
+                    />
+                  </span>
+                  <span className={isLocked ? 'border-b border-[var(--olive-dark)] pb-[1px]' : ''}>
+                    {swatch.name}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
-
-        <p className="mt-3 flex-1 text-[14px] leading-[1.68] text-[var(--muted)]">
-          {product.description}
-        </p>
 
         {/* Available Sizes: M-40, L-42, XL-44 (presentation only, no cart UI) */}
         <div className="mt-4 border-t border-[var(--line)] pt-3.5">

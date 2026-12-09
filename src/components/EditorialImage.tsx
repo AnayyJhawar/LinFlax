@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { BrandName, BrandText } from './BrandName.tsx';
 
 interface EditorialImageProps {
   src: string;
@@ -27,11 +26,9 @@ export function EditorialImage({
         aria-label={alt}
         className={`flex h-full w-full flex-col items-center justify-center bg-[#e8e2d5] p-6 text-center text-[#514733] ${className}`}
       >
-        <span className="linflax-eyebrow mb-2 text-[#746447]">
-          <BrandName />
-        </span>
+        <span className="linflax-eyebrow mb-2 text-[#746447]">LINFLAX</span>
         <span className="font-serif-editorial text-lg italic text-[#302e27]">
-          <BrandText text={fallbackLabel || alt} />
+          {fallbackLabel || alt}
         </span>
       </div>
     );
